@@ -1,5 +1,5 @@
 import React from "react";
-
+import Weblayout from '../layout/Weblayout';
 function Shop() {
   return ( 
     <Weblayout>

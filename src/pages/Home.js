@@ -1,6 +1,29 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
+import Weblayout from "../layout/Weblayout";
+import axios from "../Admin/component/axios";
+import { useCart } from "react-use-cart";
 
 function Home() {
+  const { addItem } = useCart();
+ const  { totalUniqueItems } = useCart();
+  const [featured, setFeatured] = useState([]);
+  const [newCome, setNewCome] = useState([]);
+  const [inspired, setInspired] = useState([]);
+  useEffect(() => {
+    getProducts();
+  }, []);
+  const getProducts = async (e) => {
+    let feat = await axios.get(
+      `front_api/products.php?query_type=featured&limit=10`
+    );
+    setFeatured(feat.data);
+
+    let newC = await axios.get(
+      `front_api/products.php?query_type=new_product&limit=10`
+    );
+    setNewCome(newC.data);
+  };
+
   return (
     <Weblayout>
       <div className="container-fluid pt-5">
@@ -52,7 +75,10 @@ function Home() {
               style={{ padding: "30px" }}
             >
               <p className="text-right">15 Products</p>
-              <a href="" className="cat-img position-relative overflow-hidden mb-3">
+              <a
+                href=""
+                className="cat-img position-relative overflow-hidden mb-3"
+              >
                 <img className="img-fluid" src="assets/img/cat-1.jpg" alt="" />
               </a>
               <h5 className="font-weight-semi-bold m-0">Men's dresses</h5>
@@ -64,7 +90,10 @@ function Home() {
               style={{ padding: "30px" }}
             >
               <p className="text-right">15 Products</p>
-              <a href="" className="cat-img position-relative overflow-hidden mb-3">
+              <a
+                href=""
+                className="cat-img position-relative overflow-hidden mb-3"
+              >
                 <img className="img-fluid" src="assets/img/cat-2.jpg" alt="" />
               </a>
               <h5 className="font-weight-semi-bold m-0">Women's dresses</h5>
@@ -76,7 +105,10 @@ function Home() {
               style={{ padding: "30px" }}
             >
               <p className="text-right">15 Products</p>
-              <a href="" className="cat-img position-relative overflow-hidden mb-3">
+              <a
+                href=""
+                className="cat-img position-relative overflow-hidden mb-3"
+              >
                 <img className="img-fluid" src="assets/img/cat-3.jpg" alt="" />
               </a>
               <h5 className="font-weight-semi-bold m-0">Baby's dresses</h5>
@@ -88,7 +120,10 @@ function Home() {
               style={{ padding: "30px" }}
             >
               <p className="text-right">15 Products</p>
-              <a href="" className="cat-img position-relative overflow-hidden mb-3">
+              <a
+                href=""
+                className="cat-img position-relative overflow-hidden mb-3"
+              >
                 <img className="img-fluid" src="assets/img/cat-4.jpg" alt="" />
               </a>
               <h5 className="font-weight-semi-bold m-0">Accerssories</h5>
@@ -100,7 +135,10 @@ function Home() {
               style={{ padding: "30px" }}
             >
               <p className="text-right">15 Products</p>
-              <a href="" className="cat-img position-relative overflow-hidden mb-3">
+              <a
+                href=""
+                className="cat-img position-relative overflow-hidden mb-3"
+              >
                 <img className="img-fluid" src="assets/img/cat-5.jpg" alt="" />
               </a>
               <h5 className="font-weight-semi-bold m-0">Bags</h5>
@@ -112,7 +150,10 @@ function Home() {
               style={{ padding: "30px" }}
             >
               <p className="text-right">15 Products</p>
-              <a href="" className="cat-img position-relative overflow-hidden mb-3">
+              <a
+                href=""
+                className="cat-img position-relative overflow-hidden mb-3"
+              >
                 <img className="img-fluid" src="assets/img/cat-6.jpg" alt="" />
               </a>
               <h5 className="font-weight-semi-bold m-0">Shoes</h5>
@@ -130,7 +171,9 @@ function Home() {
                 <h5 className="text-uppercase text-primary mb-3">
                   20% off the all order
                 </h5>
-                <h1 className="mb-4 font-weight-semi-bold">Spring Collection</h1>
+                <h1 className="mb-4 font-weight-semi-bold">
+                  Spring Collection
+                </h1>
                 <a href="" className="btn btn-outline-primary py-md-2 px-md-3">
                   Shop Now
                 </a>
@@ -144,7 +187,9 @@ function Home() {
                 <h5 className="text-uppercase text-primary mb-3">
                   20% off the all order
                 </h5>
-                <h1 className="mb-4 font-weight-semi-bold">Winter Collection</h1>
+                <h1 className="mb-4 font-weight-semi-bold">
+                  Winter Collection
+                </h1>
                 <a href="" className="btn btn-outline-primary py-md-2 px-md-3">
                   Shop Now
                 </a>
@@ -161,238 +206,42 @@ function Home() {
           </h2>
         </div>
         <div className="row px-xl-5 pb-3">
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-1.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
+          {featured.map((product) => (
+            <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
+              <div className="card product-item border-0 mb-4">
+                <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
+                  <img
+                    className="img-fluid w-100"
+                    src={`${process.env.REACT_APP_API_URL}${product.image}`}
+                    alt=""
+                  />
+                </div>
+                <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
+                  <h6 className="text-truncate mb-3">{product.name}</h6>
+                  <div className="d-flex justify-content-center">
+                    <h6>{product.discount ?? product.price}</h6>
+                    {product.discount ? (
+                      <h6 className="text-muted ml-2">
+                        <del>{product.price}</del>
+                      </h6>
+                    ) : null}
+                  </div>
+                </div>
+                <div className="card-footer d-flex justify-content-between bg-light border">
+                  <a href="" className="btn btn-sm text-dark p-0">
+                    <i className="fas fa-eye text-primary mr-1"></i>View Detail
+                  </a>
+                  <button
+                    onClick={() => addItem(product)}
+                    className="btn btn-sm text-dark p-0"
+                  >
+                    <i className="fas fa-shopping-cart text-primary mr-1"></i>
+                    Add To Cart
+                  </button>
                 </div>
               </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
             </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-2.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-3.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-4.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-5.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-6.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-7.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
-          <div className="col-lg-3 col-md-6 col-sm-12 pb-1">
-            <div className="card product-item border-0 mb-4">
-              <div className="card-header product-img position-relative overflow-hidden bg-transparent border p-0">
-                <img
-                  className="img-fluid w-100"
-                  src="assets/img/product-8.jpg"
-                  alt=""
-                />
-              </div>
-              <div className="card-body border-left border-right text-center p-0 pt-4 pb-3">
-                <h6 className="text-truncate mb-3">Colorful Stylish Shirt</h6>
-                <div className="d-flex justify-content-center">
-                  <h6>$123.00</h6>
-                  <h6 className="text-muted ml-2">
-                    <del>$123.00</del>
-                  </h6>
-                </div>
-              </div>
-              <div className="card-footer d-flex justify-content-between bg-light border">
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-eye text-primary mr-1"></i>View Detail
-                </a>
-                <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
-                </a>
-              </div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
 
@@ -454,8 +303,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -483,8 +332,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -511,9 +360,10 @@ function Home() {
                 <a href="" className="btn btn-sm text-dark p-0">
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
+                
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -541,8 +391,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -570,8 +420,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -599,8 +449,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -628,8 +478,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>
@@ -657,8 +507,8 @@ function Home() {
                   <i className="fas fa-eye text-primary mr-1"></i>View Detail
                 </a>
                 <a href="" className="btn btn-sm text-dark p-0">
-                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add To
-                  Cart
+                  <i className="fas fa-shopping-cart text-primary mr-1"></i>Add
+                  To Cart
                 </a>
               </div>
             </div>

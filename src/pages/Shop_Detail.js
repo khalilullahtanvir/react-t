@@ -1,5 +1,5 @@
 import React from "react";
-
+import Weblayout from '../layout/Weblayout';
 function Shop_Detail() {
   return (
   <Weblayout>
@@ -238,7 +238,7 @@ function Shop_Detail() {
     </div>
 
   </Weblayout>
-  )
-};
+  );
+}
 
 export default Shop_Detail;
